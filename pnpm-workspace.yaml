@@ -1,4 +1,7 @@
 nodeLinker: hoisted
+allowBuilds:
+  core-js: false
+  core-js-pure: false
 overrides:
   webpack: 5.101.3
   "@docusaurus/plugin-content-docs": 3.9.2
