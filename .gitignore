@@ -1,0 +1,8 @@
+node_modules/
+build/
+.docusaurus/
+.DS_Store
+/OpenSprite_pictures/
+/IMG_6537.MOV
+/IMG_6538.MOV
+/结构BOM-20261207A.xlsx

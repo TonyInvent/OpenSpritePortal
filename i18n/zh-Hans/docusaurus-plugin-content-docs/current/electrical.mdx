@@ -1,0 +1,25 @@
+---
+title: 电气拓扑
+---
+
+import PlatformLinks from '@site/src/components/PlatformLinks';
+
+图中展示通信及设备分配。最终电池连接、针脚级线束与容量仍待确认。BOM 列出两颗 FFBL2040（单颗标称 18 V，最高 20 V，4 Ah）、XT60E-F 电池座和正泰 CB-60A 1P 40 A 空气开关。传感器接入详见 [OpenIMU 记录](./openimu.md)。
+
+[在硬件总览查看交互式电机通信拓扑](./hardware.md#bus-topology)。
+
+<PlatformLinks />
+
+两条腿总线末端使用外接 120 Ω 终端电阻。 [硬件源文件](https://github.com/TonyInvent/open_sprite_BOM/blob/43fa5a1c77da7235520d7925044a4058795ef8a7/README.md)。
+
+## 电源元件
+
+下图为物料分配。电池连接、断路器位置与电机供电走线需要对应硬件版本的接线图。
+
+```mermaid
+flowchart LR
+  K3[K3 配置] --> KPower[24 V 降压模块]
+  Jetson[Jetson 配置] --> JPower[12 V 降压模块]
+  Shared[共用电源物料] --> Battery[两颗电池及电池座]
+  Shared --> Breaker[40 A 断路器]
+```

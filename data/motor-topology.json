@@ -1,0 +1,16 @@
+[
+  {
+    "page": "spacemit-k3",
+    "controller": "SpacemiT K3-COM260 Development Kit",
+    "adapter": "",
+    "buses": 4,
+    "motors": 31
+  },
+  {
+    "page": "nvidia-jetson",
+    "controller": "NVIDIA Jetson Orin Nano Super Developer Kit",
+    "adapter": "KH-UCANFD-B2B-X4-EVK",
+    "buses": 4,
+    "motors": 31
+  }
+]

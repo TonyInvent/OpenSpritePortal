@@ -1,0 +1,27 @@
+{
+  "name": "open-sprite-docs",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "start": "docusaurus start",
+    "build": "node --max-old-space-size=4096 node_modules/@docusaurus/core/bin/docusaurus.mjs build",
+    "serve": "node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@docusaurus/core": "3.9.2",
+    "@docusaurus/preset-classic": "3.9.2",
+    "@docusaurus/theme-mermaid": "3.9.2",
+    "@easyops-cn/docusaurus-search-local": "0.52.3",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@docusaurus/types": "3.9.2",
+    "@docusaurus/tsconfig": "3.9.2",
+    "@types/react": "^19.0.0",
+    "typescript": "~5.9.3"
+  }
+}

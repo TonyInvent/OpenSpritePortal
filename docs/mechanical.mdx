@@ -1,0 +1,50 @@
+---
+title: Mechanical design
+---
+
+OpenSprite publishes the mechanical source for its full robot assembly, subassemblies and individual parts. Use the CAD to understand how the robot fits together and prototype your own changes.
+
+## Editable FreeCAD source {#freecad-source}
+
+**[Download the complete FreeCAD source ZIP](https://github.com/TonyInvent/sprite_humanoid_freecad/archive/ec6eef442183b4b0393a5516b0839f1098b5351d.zip)** · [Browse the pinned CAD repository](https://github.com/TonyInvent/sprite_humanoid_freecad/tree/ec6eef442183b4b0393a5516b0839f1098b5351d) · [CERN-OHL-S-2.0 license](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/LICENSE)
+
+Extract the full archive, keep the filenames and folder layout, and open `00-SPRITE.FCStd` in FreeCAD. The assembly links to other source files in the same checkout. The inspected files were saved with FreeCAD `1.1R20260414 (Git shallow)`. Start with [FreeCAD 1.1](https://github.com/FreeCAD/FreeCAD/releases/tag/1.1.0) and its Assembly and Part Design workbenches. The upstream repository does not specify a minimum compatible version.
+
+| Source file | What's inside |
+| --- | --- |
+| [`00-SPRITE.FCStd`](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/00-SPRITE.FCStd) | Top-level robot assembly. The source includes assembly objects, linked documents and joint groups. |
+| [`01-PELVIS.FCStd`](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/01-PELVIS.FCStd) and [`02-LEG-LEFT.FCStd`](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/02-LEG-LEFT.FCStd) | Pelvis and left-leg subassemblies. The same archive contains upper-body, chest, head, arm and right-leg files. |
+| [`04-ANKLE-LINK-1.FCStd`](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/04-ANKLE-LINK-1.FCStd) | Example with a Part Design body, sketch and pad. |
+| [`04-NECK-BASE-HOLD.FCStd`](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/04-NECK-BASE-HOLD.FCStd) | Example with sketches, pads, pockets and fillets. |
+
+[See the upstream FreeCAD assembly preview](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/sprite_photo.png). Editability depends on the objects in each file. On case-sensitive filesystems, the top-level assembly may need its link to `03-ARM-LINK-1-right.FCStd` relinked to the published `03-ARM-LINK-1-RIGHT.FCStd`.
+
+In the inspected files, the ankle link contains a Part Design body, a sketch with 22 stored constraints and a pad with a length parameter. The neck base holder contains six sketches, three pads, three pockets and five fillets.
+
+## Structural BOM {#structural-bom}
+
+**[Download the structural BOM (XLSX)](pathname:///downloads/OpenSprite-Structural-BOM-20261207A.xlsx)**
+
+Revision 20261207A lists quantities for one robot, excluding spares. The workbook covers CNC parts, plates, standard parts and linkages. It includes part numbers or specifications, material and plate thickness where available. Notes flag part numbers whose matching CAD files still need confirmation.
+
+## Choose the right format
+
+| Format | When to use it |
+| --- | --- |
+| **FreeCAD `.FCStd`** | Use for design changes. Native files retain the sketches, features and assembly links present in the source, where those objects were modeled. |
+| **STEP `.step` / `.stp`** | Use for solid CAD exchange and further editing in another CAD tool. A STEP export typically does not include the original feature history. Export the required solids from FreeCAD. This repository revision has no published STEP files. |
+| **STL `.stl`** | Use triangle meshes for visualization or manufacturing workflows such as slicing suitable parts for 3D printing. The [published Sprite0825 STL files](https://github.com/TonyInvent/open_sprite/tree/f474b2660a6a445e8487340025ac05f4f8caf3f1/models/sprite0825_v5_supermimic_run002_20261106/meshes) are model meshes. Confirm units, fit and printability for your part before fabrication. |
+
+Start with a small adaptation, such as adjusting a bracket dimension or moving a sensor mount. The same source gives you a starting point for redesigning a joint, modifying the frame, adapting an actuator mount or adding a new function. Verify clearances, loads and the matching hardware revision before using modified parts. For sourcing and assembly, see the [build guide](./build.md).
+
+## Coupled joints
+
+Head yaw has its own actuator. The two head linkage motors jointly generate pitch and roll. Each ankle also generates pitch and roll through a pair of 4310P motors, ball-joint rods and a universal joint. The simulation exposes serial joint coordinates for the head and ankles. The motor map shows the physical actuators.
+
+[Robot model notes](https://github.com/TonyInvent/open_sprite/blob/f474b2660a6a445e8487340025ac05f4f8caf3f1/docs/asset_versions.md) · [Interactive motor location map](./motor-location-map.mdx).
+
+## Shoulder actuator revision {#shoulder-revision}
+
+The shoulder pitch and roll actuators on both sides changed from DM-J4310P-2EC to DM-J4340P-2EC. The joint axes and limits were retained. The v5 inertia values described in the revision note came from CAD that predated the replacement. Match the hardware, model and controller revision before reusing a policy.
+
+[Hardware and simulation revision record](https://github.com/TonyInvent/open_sprite_runtime/blob/29ea60549157d555d89c33f44448301646e53164/docs/SPRITE0825_4340_SHOULDER_REVISION.md) · [Version compatibility](./compatibility.md)

@@ -1,0 +1,9 @@
+OpenSprite hardware documentation snapshot
+
+Upstream: https://github.com/TonyInvent/open_sprite_BOM
+Revision: 43fa5a1c77da7235520d7925044a4058795ef8a7
+The bundled hardware documentation carries the upstream CERN-OHL-S-2.0 license.
+
+Website change: index.html loads bom-tools.js, which adds category/platform
+filters and CSV export. Two manufacturer links use product pages.
+The website repository contains the sync script and enhancement source.

@@ -1,0 +1,10 @@
+{
+  "sidebar.technical.category.Getting Started": {"message":"入门"},
+  "sidebar.technical.category.Hardware": {"message":"硬件"},
+  "sidebar.technical.category.Build Your Robot": {"message":"复现机器人"},
+  "sidebar.technical.category.Software & Control": {"message":"软件与控制"},
+  "sidebar.technical.category.Simulation & Training": {"message":"仿真与训练"},
+  "sidebar.technical.category.MacMimic": {"message":"MacMimic"},
+  "sidebar.technical.category.Deployment & Validation": {"message":"部署与验证"},
+  "sidebar.technical.category.Resources": {"message":"资源"}
+}

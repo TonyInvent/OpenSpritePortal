@@ -1,0 +1,15 @@
+{
+  "model": "Sprite0825",
+  "height": "≈ 0.95 m",
+  "actuators": 31,
+  "modelRevision": "f474b2660a6a445e8487340025ac05f4f8caf3f1",
+  "hardwareRevision": "43fa5a1c77da7235520d7925044a4058795ef8a7",
+  "repositories": [
+    ["open_sprite", "Robot description, models and control profiles", "机器人模型与控制配置"],
+    ["open_sprite_BOM", "Parts, compute configurations and motor placement", "物料、计算平台与电机位置"],
+    ["open_sprite_rl", "PPO/AMP locomotion and policy evaluation", "PPO/AMP 步态训练与评估"],
+    ["OpenIMU", "IMU hardware, firmware and host tools", "惯性传感器硬件、固件与主机工具"],
+    ["MacMimic", "Apple-silicon motion training and OpenSprite deployment", "Apple 芯片运动训练与 OpenSprite 部署"],
+    ["open_sprite_runtime", "Hardware integration and deployment evidence", "真机运行时与实验记录"]
+  ]
+}

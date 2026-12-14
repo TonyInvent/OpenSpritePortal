@@ -1,0 +1,27 @@
+---
+title: Electrical topology
+---
+
+import PlatformLinks from '@site/src/components/PlatformLinks';
+
+The diagrams show communication and component allocation. The battery interconnection, pin-level harness and final capacity remain open. The published BOM lists two FFBL2040 packs (18 V nominal, 20 V MAX, 4 Ah each), XT60E-F holders and a CHINT CB-60A 1P 40 A breaker. The [OpenIMU notes](./openimu.md) cover sensing integration.
+
+## Platform diagrams
+
+[View the interactive motor bus topology in Hardware](./hardware.md#bus-topology).
+
+<PlatformLinks />
+
+The linked diagrams retain port selection, motor registers and DM-J3507 switch photos. Leg-bus endpoints use external 120 Ω termination. [Source hardware notes](https://github.com/TonyInvent/open_sprite_BOM/blob/43fa5a1c77da7235520d7925044a4058795ef8a7/README.md).
+
+## Power components
+
+This is a component allocation diagram. Battery configuration, breaker placement and motor power routing require the revision-specific wiring drawing.
+
+```mermaid
+flowchart LR
+  K3[K3 configuration] --> KPower[24 V DC/DC converter]
+  Jetson[Jetson configuration] --> JPower[12 V DC/DC converter]
+  Shared[Shared BOM items] --> Battery[Two packs and holders]
+  Shared --> Breaker[40 A breaker]
+```

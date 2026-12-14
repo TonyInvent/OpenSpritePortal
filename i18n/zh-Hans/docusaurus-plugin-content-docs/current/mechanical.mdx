@@ -1,0 +1,50 @@
+---
+title: 机械设计
+---
+
+OpenSprite 公开了整机装配、子装配和零件的机械源文件。你可以查看各部件如何连接，并在原始设计上继续修改。
+
+## 可编辑的 FreeCAD 源文件 {#freecad-source}
+
+**[下载完整 FreeCAD 源文件 ZIP](https://github.com/TonyInvent/sprite_humanoid_freecad/archive/ec6eef442183b4b0393a5516b0839f1098b5351d.zip)** · [浏览固定版本的 CAD 仓库](https://github.com/TonyInvent/sprite_humanoid_freecad/tree/ec6eef442183b4b0393a5516b0839f1098b5351d) · [CERN-OHL-S-2.0 许可证](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/LICENSE)
+
+解压完整文件包，保留文件名和原有目录结构，再在 FreeCAD 中打开 `00-SPRITE.FCStd`。整机装配引用同一份源码中的其他文件。抽查文件的保存版本为 `1.1R20260414 (Git shallow)`。建议从 [FreeCAD 1.1](https://github.com/FreeCAD/FreeCAD/releases/tag/1.1.0) 的 Assembly 和 Part Design 工作台开始。上游没有注明最低兼容版本。
+
+| 实际源文件 | 包含的内容 |
+| --- | --- |
+| [`00-SPRITE.FCStd`](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/00-SPRITE.FCStd) | 整机总装，包含装配对象、外部文件链接和关节组。 |
+| [`01-PELVIS.FCStd`](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/01-PELVIS.FCStd) 与 [`02-LEG-LEFT.FCStd`](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/02-LEG-LEFT.FCStd) | 骨盆与左腿子装配。同一文件包还包含上身、胸部、头部、手臂和右腿文件。 |
+| [`04-ANKLE-LINK-1.FCStd`](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/04-ANKLE-LINK-1.FCStd) | 可查看零件实体、草图和凸台特征。 |
+| [`04-NECK-BASE-HOLD.FCStd`](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/04-NECK-BASE-HOLD.FCStd) | 可查看草图、凸台、凹槽和圆角特征。 |
+
+[查看上游 FreeCAD 整机装配预览](https://github.com/TonyInvent/sprite_humanoid_freecad/blob/ec6eef442183b4b0393a5516b0839f1098b5351d/sprite_photo.png)。可编辑范围取决于各文件里实际保留的对象。在区分大小写的文件系统上，整机装配里的 `03-ARM-LINK-1-right.FCStd` 引用可能需要重新指向仓库实际提供的 `03-ARM-LINK-1-RIGHT.FCStd`。
+
+抽查发现，踝部连杆包含一个 Part Design 实体、一张保存了 22 条约束的草图，以及带长度参数的拉伸特征。颈部底座固定件包含六张草图、三处拉伸、三处凹槽和五处圆角。
+
+## 单台结构 BOM {#structural-bom}
+
+**[下载单台结构 BOM（XLSX）](pathname:///downloads/OpenSprite-Structural-BOM-20261207A.xlsx)**
+
+版本 20261207A，按一台机器人计，不含备件。工作簿列出 CNC 件、板件、标准件与连杆，包含件号或规格、已知材料、板厚和用量。尚未确认对应 CAD 文件的件号已在表内标注。
+
+## 如何选择文件格式
+
+| 格式 | 适用场景 |
+| --- | --- |
+| **FreeCAD `.FCStd`** | 用于修改设计。保留文件中实际建模的草图、特征和装配链接。 |
+| **STEP `.step` / `.stp`** | 用于在不同 CAD 软件间交换实体，并可进一步编辑，通常不会带上原始特征历史。可在 FreeCAD 中导出所需零件；该版本仓库未提供现成 STEP。 |
+| **STL `.stl`** | 三角网格可用于展示，也可用于适合零件的 3D 打印切片等制造流程。[公开的 Sprite0825 STL](https://github.com/TonyInvent/open_sprite/tree/f474b2660a6a445e8487340025ac05f4f8caf3f1/models/sprite0825_v5_supermimic_run002_20261106/meshes) 属于机器人模型资产，加工前应核对单位、配合尺寸和可打印性。 |
+
+可以从调整支架尺寸或移动传感器安装位入手，也可以尝试重新设计关节、修改机架、适配其他执行器，或增加新的功能。使用改动后的零件前，需核对间隙、载荷以及匹配的硬件版本。采购和装配见[复现指南](./build.md)。
+
+## 耦合关节
+
+头部偏航由独立电机驱动，另外两台共同驱动俯仰与横滚。每只脚踝由两台 4310P 电机通过球头连杆与万向节驱动俯仰和横滚。仿真模型使用串联关节坐标，位置图标出实体电机。
+
+[模型版本](https://github.com/TonyInvent/open_sprite/blob/f474b2660a6a445e8487340025ac05f4f8caf3f1/docs/asset_versions.md) · [交互式电机位置图](./motor-location-map.mdx)。
+
+## 肩部电机修订 {#shoulder-revision}
+
+左右肩部俯仰和横滚共四个关节的电机由 DM-J4310P-2EC 换为 DM-J4340P-2EC，保留原关节轴与限位。修订记录中的 v5 惯量值取自换电机前的 CAD。复用策略前，请核对硬件、模型和控制器的版本。
+
+[硬件与仿真修订记录](https://github.com/TonyInvent/open_sprite_runtime/blob/29ea60549157d555d89c33f44448301646e53164/docs/SPRITE0825_4340_SHOULDER_REVISION.md) · [版本兼容性](./compatibility.md)
