@@ -3,17 +3,16 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {BuildBanner, MotionMedia, ProductSite, RobotPhoto, Specs, useProductText} from '../components/ProductSite';
 import MediaShowcase from '../components/MediaShowcase';
-import {macMimicMedia, macMimicRepo, macMimicSource} from '../../data/links';
-
-const velocityReplay = 'policies/opensprite-velocity-100k/xbox_sequence.mp4';
+import {macMimicRepo, xsomaRepo, xsomaSimulation} from '../../data/links';
 
 export default function Home() {
   const t = useProductText();
+  useBrokenLinks().collectAnchor('action');
   useBrokenLinks().collectAnchor('supermimic');
   useBrokenLinks().collectAnchor('macmimic');
   const anklePreview = useBaseUrl('/media/sprite-freecad-ankle-assembly.png');
-  const hardwareVideo = useBaseUrl('/media/macmimic-hardware-demo.mp4');
-  const hardwarePoster = useBaseUrl('/media/macmimic-hardware-demo.jpg');
+  const hardwareVideo = useBaseUrl('/media/xsoma-opensprite-hardware.mp4');
+  const hardwarePoster = useBaseUrl('/media/xsoma-opensprite-hardware.webp');
   const values = [
     [t('Editable hardware', '可编辑硬件'), t('Use the original FreeCAD files to change parts or redesign how they fit together.', '从原生 FreeCAD 工程出发，修改零件或重新设计装配结构。')],
     [t('Build it yourself', '自主采购与复现'), t('Use the interactive BOM, CAD and electrical diagrams to source parts and plan your build.', '结合交互式 BOM、机械工程和电气图，自主采购零件并规划装配。')],
@@ -50,12 +49,15 @@ export default function Home() {
       <div className="os-wrap">
         <div className="os-section-heading os-centered">
           <h2>{t('See it in action', '看看它如何运动')}</h2>
-          <p className="os-lead">{t('Supervised OpenSprite trials recorded starts, walking, turns and stops. Later MacMimic tests also documented lateral walking.', 'OpenSprite 受监督的真机试验记录了起步、行走、转向与停止。后续 MacMimic 试验还记录了左右横移。')}</p>
+          <p className="os-lead">{t('Watch OpenSprite v5 walk with coordinated arm swing in a supervised trial using the XSoma locomotion policy.', '观看 OpenSprite v5 在受监督的真机试验中使用 XSoma 步行策略，展示双臂随步伐协调摆动。')}</p>
         </div>
         <div className="os-main-motion">
           <MotionMedia mediaId="HOME-02" src={hardwareVideo} poster={hardwarePoster} placeholder={t('Robot motion video', '真机运动视频')}
-            label={t('MacMimic · Supervised OpenSprite hardware demonstration', 'MacMimic · OpenSprite 受监督真机演示')} />
-          <Link className="os-text-link" to="/docs/gallery/">{t('Read the hardware trial records', '查看真机试验记录')}</Link>
+            label={t('XSoma for OpenSprite v5 · Supervised hardware demonstration', 'OpenSprite v5 × XSoma · 受监督真机演示')} />
+          <div className="os-inline-links">
+            <a className="os-text-link" href={xsomaRepo}>{t('Explore the XSoma policy on GitHub', '在 GitHub 查看 XSoma 策略')}</a>
+            <Link className="os-text-link" to="/docs/gallery/">{t('Read the hardware trial records', '查看真机试验记录')}</Link>
+          </div>
         </div>
       </div>
     </section>
@@ -92,23 +94,22 @@ export default function Home() {
     <section id="macmimic" className="os-section os-wrap os-section-feature">
       <div className="os-section-heading">
         <span id="supermimic" className="os-legacy-anchor" />
-        <p className="os-kicker">MacMimic</p>
+        <p className="os-kicker">XSoma · MacMimic</p>
         <h2>{t('From simulation to real-world motion', '从仿真训练到真实运动')}</h2>
-        <p className="os-lead">{t('MacMimic trains motion policies on Apple silicon using MLX and MuJoCo. The walking policy shown here was also used in supervised Jetson tests on OpenSprite v5.', 'MacMimic 使用 MLX 和 MuJoCo 在 Apple 芯片上训练运动策略。视频中的行走策略也在搭载 Jetson 的 OpenSprite v5 上进行了受监督测试。')}</p>
+        <p className="os-lead">{t('XSoma brings coordinated arm swing to OpenSprite v5. This MuJoCo replay shows the walking policy on uneven ground. MacMimic provides the robot model and runtime used by XSoma and supports motion policy training on Apple silicon.', 'XSoma 让 OpenSprite v5 的双臂随步伐协调摆动。这段 MuJoCo 回放展示了机器人在不平地面上的步行。MacMimic 为 XSoma 提供机器人模型与运行环境，也支持在 Apple 芯片上训练运动策略。')}</p>
         <div className="os-actions">
-          <a className="os-button" href={macMimicRepo}>{t('View MacMimic on GitHub', '在 GitHub 查看 MacMimic')}</a>
+          <a className="os-button" href={xsomaRepo}>{t('Explore XSoma', '探索 XSoma')}</a>
+          <a className="os-button os-button-quiet" href={macMimicRepo}>MacMimic</a>
           <Link className="os-button os-button-quiet" to="/docs/macmimic/">{t('Technical documentation', '技术文档')}</Link>
         </div>
       </div>
       <div className="os-motion-pair">
-        <MotionMedia mediaId="MOTION-SIM-01" src={macMimicMedia + velocityReplay} source={macMimicSource + velocityReplay} placeholder={t('Simulation video', '仿真运动视频')}
-          label={t('MuJoCo simulation · Xbox velocity replay', 'MuJoCo 仿真 · Xbox 速度指令回放')} />
-        <MotionMedia mediaId="MOTION-REAL-01" placeholder={t('Real robot video', '真机对照视频')}
-          label={t('OpenSprite hardware · Matched trial footage', 'OpenSprite 真机 · 对应试验录像')} />
+        <MotionMedia mediaId="MOTION-SIM-01" src={xsomaSimulation.video} poster={xsomaSimulation.poster} source={xsomaSimulation.source}
+          placeholder={t('XSoma simulation video', 'XSoma 仿真视频')}
+          label={t('XSoma · MuJoCo simulation · Walking on uneven ground', 'XSoma · MuJoCo 仿真 · 不平地面步行')} />
       </div>
       <div className="os-inline-links">
-        <a className="os-text-link" href={macMimicSource + 'sim2real/README.md'}>{t('Read the hardware test results', '查看同一策略的真机测试结果')}</a>
-        <Link className="os-text-link" to="/robot/#movement">{t('Watch the hardware demonstration', '观看真机演示')}</Link>
+        <a className="os-text-link" href="#action">{t('Watch the XSoma hardware demonstration', '观看 XSoma 真机演示')}</a>
       </div>
     </section>
 

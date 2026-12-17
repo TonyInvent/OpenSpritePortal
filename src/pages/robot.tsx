@@ -13,8 +13,8 @@ export default function Robot() {
   const t = useProductText();
   useBrokenLinks().collectAnchor('movement');
   useBrokenLinks().collectAnchor('specifications');
-  const hardwareVideo = useBaseUrl('/media/macmimic-hardware-trial.mp4');
-  const hardwarePoster = useBaseUrl('/media/macmimic-hardware-trial.jpg');
+  const hardwareVideo = useBaseUrl('/media/opensprite-k3-motion.mp4');
+  const hardwarePoster = useBaseUrl('/media/opensprite-k3-motion.webp');
   const mechanics = [
     ['MECH-01', 'mechanics', t('Legs and ankles', '腿部与踝部'), t('Two linked motors move each foot in pitch and roll.', '每个脚踝由两台电机联动，实现脚掌俯仰与横滚。')],
     ['MECH-02', 'pelvis', t('Torso and pelvis', '躯干与骨盆'), t('The waist joints connect the upper body to the pelvis.', '腰部关节将上半身与骨盆连接起来。')],
@@ -47,12 +47,12 @@ export default function Robot() {
       <div className="os-wrap os-editorial os-robot-motion">
         <div>
           <h2>{t('Motion and capabilities', '运动与能力')}</h2>
-          <p className="os-lead">{t('Supervised hardware trials covered forward and lateral walking. In a separate powered test, OpenSprite completed the Disco Point choreography and returned to standing.', '受监督的真机试验覆盖直行与横移。在独立的上电试验中，OpenSprite 完成了 Disco Point 动作并恢复站立。')}</p>
-          <a className="os-text-link" href={macMimicSource + 'sim2real/evidence/disco-point-return10-powered-253.json'}>{t('Read the powered test record', '查看真机上电试验记录')}</a>
+          <p className="os-lead">{t('This hardware demonstration shows OpenSprite running on the SpacemiT K3 CoM260 compute platform.', '这段真机演示中的 OpenSprite 运行在 SpacemiT K3 CoM260 计算平台上。')}</p>
+          <a className="os-text-link" href={macMimicSource + 'sim2real/evidence/disco-point-return10-powered-253.json'}>{t('Read the separate Disco Point test record', '查看独立的 Disco Point 真机试验记录')}</a>
           <div><a className="os-text-link" href={macMimicSource + discoPreview}>{t('Watch the Disco Point simulation', '观看 Disco Point 仿真')}</a></div>
         </div>
         <MotionMedia mediaId="ROBOT-02" src={hardwareVideo} poster={hardwarePoster} placeholder={t('Robot motion video', '真机运动视频')}
-          label={t('MacMimic · OpenSprite motion trial with a safety tether', 'MacMimic · 使用安全吊绳的 OpenSprite 真机运动试验')} />
+          label={t('OpenSprite hardware demonstration · SpacemiT K3 CoM260', 'OpenSprite 真机演示 · SpacemiT K3 CoM260')} />
       </div>
     </section>
 
