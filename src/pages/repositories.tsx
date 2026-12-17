@@ -1,6 +1,6 @@
 import Link from '@docusaurus/Link';
 import {ProductSite, useProductText} from '../components/ProductSite';
-import {bomRepo, cadRepo, github, imuRepo, macGpcRepo, macMimicRepo, rlRepo, runtimeRepo, upstreamSuperMimicRepo} from '../../data/links';
+import {bomRepo, cadRepo, github, imuRepo, macMimicRepo, rlRepo, runtimeRepo, upstreamSuperMimicRepo, xsomaRepo} from '../../data/links';
 
 export default function RepositoriesPage() {
   const t = useProductText();
@@ -24,9 +24,9 @@ export default function RepositoriesPage() {
     {
       title: t('Training and research', '训练与研究'),
       repos: [
+        [xsomaRepo, t('OpenSprite v5 locomotion with arm swing, MuJoCo replays and Jetson trial records.', 'OpenSprite v5 摆臂步行策略、MuJoCo 回放和 Jetson 真机试验记录。')],
         [macMimicRepo, t('Motion learning on Apple silicon and OpenSprite deployment examples.', 'Apple 芯片上的动作学习，以及 OpenSprite 部署示例。')],
         [rlRepo, t('Reinforcement learning code, training configurations and policy checkpoints.', '强化学习代码、训练配置和策略检查点。')],
-        [macGpcRepo, t('Super-GPC training on Apple silicon, with an OpenSprite MuJoCo experiment.', '在 Apple 芯片上训练 Super-GPC，包含 OpenSprite 的 MuJoCo 实验。')],
         [upstreamSuperMimicRepo, t('Earlier OpenSprite motion tracking and velocity-control experiments, including the R1 release.', '早期 OpenSprite 动作跟踪与速度控制实验，含 R1 发布记录。')],
       ],
     },
